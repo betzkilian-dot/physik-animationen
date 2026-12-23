@@ -9,31 +9,34 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zentripetalkraft">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f3f4f6">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../../icons/icon-180.png">
 <link rel="icon" type="image/png" href="../../icons/icon-192.png">
 <link rel="manifest" href="../../manifest.webmanifest">
 <style>
 :root{
-  --bg:#f3f4f6; --panel:#ffffff; --ink:#16191d; --muted:#5d6670; --line:#dde1e6; --soft:#f6f7f9;
-  --accent:#1f4fd1; --accent-ink:#ffffff;
-  --v1:#2563eb; --v2:#d9590b; --dv:#c026d3; --rad:#4b5563; --ds:#15803d; --force:#c81e1e;
-  --body:#1f4fd1; --disk:#e7eaee; --disk2:#d5dae0; --phone:#1f2937; --screen:#93c5fd;
-  --start:#15803d; --end:#c81e1e; --warn:#b45309;
-  --ok-bg:#e8f6ed; --bad-bg:#fdecec; --hint-bg:#fff7e6;
-  --grid:#eceef1; --axis:#8f98a3; --track:#d5dae0;
-  color-scheme: light;
+  --bg:#eef1f8; --panel:#ffffff; --ink:#111111; --muted:#5f6675; --line:rgba(60,70,90,.16); --soft:rgba(255,255,255,.6); --flaeche:#f5f7fb;
+  --accent:#007aff; --accent-ink:#ffffff;
+  --glas:rgba(255,255,255,.55); --glas-fest:rgba(247,249,253,.88); --rand:rgba(255,255,255,.85);
+  --schatten:0 8px 32px rgba(31,38,135,.12); --glanz:rgba(255,255,255,.35); --deckend:#f8f9fd; --schleier:rgba(0,0,0,.18);
+  --start:#15803d; --end:#c81e1e; --warn:#b45309; --lauf:#34c759;
+  --grid:#d6dbe6; --axis:#8f98a3; --track:rgba(60,70,90,.18);
+  --v1:#1f6fd6; --v2:#d9590b; --dv:#c026d3; --rad:#4b5563; --ds:#15803d; --force:#c81e1e; --body:#1f6fd6; --disk:#e3e7f0; --disk2:#cfd5e2; --phone:#1f2937; --screen:#93c5fd; --ok-bg:#e3f6ea; --bad-bg:#fdecec; --hint-bg:#fff5e0;
+  --tapete:radial-gradient(circle at 15% 20%,#ffd6e7 0,transparent 40%),radial-gradient(circle at 85% 10%,#c7dcff 0,transparent 45%),radial-gradient(circle at 70% 85%,#d4f5e9 0,transparent 45%),radial-gradient(circle at 30% 90%,#e7dcff 0,transparent 40%);
+  color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#121417; --panel:#1b1e23; --ink:#e7eaee; --muted:#9aa3ad; --line:#2c3138; --soft:#22262c;
-    --accent:#7ea2ff; --accent-ink:#0d1220;
-    --v1:#5b8cff; --v2:#ff8a3d; --dv:#e879f9; --rad:#aab2bc; --ds:#34c46b; --force:#f05a5a;
-    --body:#7ea2ff; --disk:#2a2f36; --disk2:#343a42; --phone:#0b0d10; --screen:#3b5b8c;
-    --start:#34c46b; --end:#f05a5a; --warn:#f0a43a;
-    --ok-bg:#16301f; --bad-bg:#3a1a1a; --hint-bg:#33290f;
-    --grid:#262a30; --axis:#66707b; --track:#3a4048;
-    color-scheme: dark;
+    --bg:#0b0d14; --panel:#262938; --ink:#f5f5f7; --muted:#a1a1aa; --line:rgba(255,255,255,.14); --soft:rgba(255,255,255,.10); --flaeche:#171a25;
+    --accent:#0a84ff; --accent-ink:#ffffff;
+    --glas:rgba(30,30,40,.45); --glas-fest:rgba(22,24,36,.88); --rand:rgba(255,255,255,.14);
+    --schatten:0 8px 32px rgba(0,0,0,.45); --glanz:rgba(255,255,255,.12); --deckend:#1a1c28; --schleier:rgba(0,0,0,.4);
+    --start:#34c46b; --end:#f05a5a; --warn:#f0a43a; --lauf:#30d158;
+    --grid:rgba(255,255,255,.12); --axis:#737c88; --track:rgba(255,255,255,.18);
+    --v1:#4da3ff; --v2:#ff8a3d; --dv:#e879f9; --rad:#aab2bc; --ds:#34c46b; --force:#f05a5a; --body:#4da3ff; --disk:#2a2f3d; --disk2:#3a4152; --phone:#05070c; --screen:#3b5b8c; --ok-bg:#16301f; --bad-bg:#3a1a1a; --hint-bg:#33290f;
+    --tapete:radial-gradient(circle at 15% 20%,#5b2a86 0,transparent 42%),radial-gradient(circle at 85% 15%,#0f4c81 0,transparent 45%),radial-gradient(circle at 70% 90%,#0b5d4b 0,transparent 45%),radial-gradient(circle at 30% 85%,#3a1f5d 0,transparent 40%);
   }
 }
 *{box-sizing:border-box}
@@ -47,12 +50,8 @@ a{color:var(--accent)}
 button,select,input,label,a{touch-action:manipulation}
 canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:block;width:100%}
 
-header.top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:12px 20px 4px;max-width:1500px;margin:0 auto}
-header.top a.back{font-size:15px;text-decoration:none;padding:8px 0}
-header.top .titles{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;flex:1;min-width:0}
 h1{font-size:22px;margin:0;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:14px}
-.hbtns{display:flex;gap:8px;flex-wrap:wrap}
 
 /* Reiter */
 nav.tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 20px 8px;max-width:1500px;margin:0 auto;scrollbar-width:none}
@@ -75,7 +74,7 @@ nav.tabs button[aria-selected="true"] .tick{color:var(--accent-ink)}
   .view.sticky{position:sticky;top:0;padding-top:8px;margin-top:-8px;background:var(--bg);z-index:5}
   .view.sticky > .card{box-shadow:0 6px 18px rgba(0,0,0,.08)}
 }
-@media (max-width:1100px){ .layout{grid-template-columns:310px minmax(0,1fr);padding:6px 12px 24px;gap:12px} .layout.wide{grid-template-columns:380px minmax(0,1fr)} header.top{padding:10px 12px 2px} nav.tabs{padding:6px 12px 8px} }
+@media (max-width:1100px){ .layout{grid-template-columns:310px minmax(0,1fr);padding:6px 12px 24px;gap:12px} .layout.wide{grid-template-columns:380px minmax(0,1fr)}  nav.tabs{padding:6px 12px 8px} }
 @media (max-width:899px){
   .layout,.layout.wide{grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "side" "below"}
   .side.sticky{position:static;max-height:none}
@@ -299,11 +298,116 @@ details.sol .solbody{background:var(--soft);border:1px solid var(--line);border-
 @media (pointer:fine){ .charthint .touch{display:none} }
 
 
+/* ================= Glas-Stil der Sammlung „physik-simulationen“ ================= */
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.tapete{position:fixed;inset:0;z-index:-1;background:var(--tapete);pointer-events:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px}
+.ic.klein{width:15px;height:15px;vertical-align:-2px}
+.ic.voll{fill:currentColor;stroke:none}
+
+.kopf,nav.tabs{background:var(--glas);border:1px solid var(--rand);box-shadow:var(--schatten),inset 0 1px 0 var(--glanz)}
+.kopf{border-radius:20px;display:flex;align-items:center;gap:8px 14px;min-height:60px;padding:6px 10px 6px 16px;margin-bottom:12px}
+.kopf h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.kopf .sub{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
+.rund{flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;background:var(--soft);border:1px solid var(--line);color:var(--accent)}
+.rund[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.abspielen{flex:none;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center}
+.abspielen .ic{width:22px;height:22px;fill:currentColor;stroke:none}
+
+.card{background:var(--glas);border:1px solid var(--rand);border-radius:22px;padding:12px 14px 14px;box-shadow:var(--schatten),inset 0 1px 0 var(--glanz)}
+.card h2{font-size:15px;font-weight:600}
+.seg{border-radius:12px;padding:3px;overflow:visible}
+.seg button{border-radius:9px;min-height:44px;min-width:0;padding:4px 6px;line-height:1.2}
+.seg button + button{border-left:0}
+select{min-height:44px;border-radius:12px;padding:0 10px;color:var(--ink)}
+option{color:#111;background:#fff}
+.num input{width:70px;min-height:44px;font-weight:600;font-variant-numeric:tabular-nums}
+.step{width:44px;height:44px;border-radius:12px;font:20px/1 inherit;font-size:20px}
+.num{flex:none}
+.num em{min-width:30px}
+.field .head label{min-width:0;hyphens:auto;overflow-wrap:break-word}
+.ctl{gap:6px}
+input[type=range]{height:44px}
+input[type=range]::-webkit-slider-runnable-track{height:5px}
+input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-10.5px;background:#fff;border:0}
+input[type=range]::-moz-range-track{height:5px}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;background:#fff;border:0}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--accent)}
+.check{flex-direction:row-reverse;justify-content:space-between;align-items:center;min-height:44px;margin:2px 0;font-size:14px}
+.check input{-webkit-appearance:none;appearance:none;position:relative;width:46px;height:28px;margin:0;border-radius:999px;background:rgba(120,120,128,.32);cursor:pointer;transition:background .15s}
+.check input::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.check input:checked{background:var(--lauf)}
+.check input:checked::after{transform:translateX(18px)}
+.btn{border-radius:12px;font-size:14px;font-weight:500;line-height:1.2}
+.btn.small{min-height:44px}
+.btn.primary{border-color:transparent;font-size:15px;font-weight:600;min-width:0}
+summary{min-height:44px!important;display:flex!important;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .18s}
+details[open] > summary::after{transform:translateY(4px) rotate(225deg)}
+.badge{background:none;border:0;padding:0;color:var(--muted)}
+.badge.run{color:var(--start)}
+.stat{border-radius:16px;border-color:var(--rand);padding:10px 14px}
+.stat .v{font-size:20px;font-weight:700}
+.note{border-radius:14px}
+.toast,.modal .card{background:var(--deckend);color:var(--ink);border:1px solid var(--rand);box-shadow:var(--schatten),0 2px 10px rgba(0,0,0,.12)}
+.toast{border-radius:14px;width:max-content}
+.toast input{font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.modal{background:var(--schleier)}
+.modal .card{max-width:480px;border-radius:28px;padding:20px 22px}
+.modal .card h2{font-size:20px;font-weight:700}
+.modal input[type=text]{border-radius:12px;background:var(--panel)}
+footer{max-width:none;padding:14px 6px 4px}
+@media (max-width:1000px){ .kopf .sub{visibility:hidden} }
+@media (max-width:600px){
+  .kopf{flex-wrap:wrap;padding:6px 8px 6px 12px;gap:4px 8px}
+  .kopf h1{order:-1;flex:1 0 100%;font-size:17px;padding-top:6px}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+
+.side.sticky{top:12px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:22px;padding:14px;background:var(--glas);border:1px solid var(--rand);box-shadow:var(--schatten),inset 0 1px 0 var(--glanz)}
+.side.sticky .card{background:var(--soft);border-radius:16px;padding:12px;box-shadow:none}
+.side.sticky .card + .card{margin-top:10px}
+.side.sticky .num input,.side.sticky select,.side.sticky .step,.side.sticky .btn:not(.primary),.side.sticky .seg{background:var(--soft)}
+@media (min-width:900px) and (min-height:600px){
+  .view.sticky{top:12px;padding-top:0;margin-top:0;background:none}
+  .view.sticky > .card{background:var(--glas-fest);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:var(--schatten),inset 0 1px 0 var(--glanz)}
+}
+@media (max-width:899px){ .side.sticky{max-height:none} }
+
+nav.tabs{border-radius:18px;padding:4px;gap:2px;margin:0 0 12px;max-width:none}
+nav.tabs button{flex:1 0 auto;justify-content:center;border:0;background:transparent;border-radius:14px;font-weight:500;padding:6px 14px}
+nav.tabs button .n{background:var(--soft)}
+nav.tabs button[aria-selected="true"]{font-weight:600}
+nav.tabs button:focus-visible{outline-offset:-3px}
+.layout{gap:12px;padding:0;max-width:none;grid-template-columns:330px minmax(0,1fr)}
+.single{padding:0}
+@media (max-width:1100px){ .layout{grid-template-columns:310px minmax(0,1fr)} }
+@media (max-width:899px){ .layout,.layout.wide{grid-template-columns:minmax(0,1fr)} }
+.hstep{background:var(--glas);border-color:var(--rand);border-radius:18px;box-shadow:var(--schatten),inset 0 1px 0 var(--glanz)}
+.hstep.cur{border-color:var(--accent);box-shadow:var(--schatten),0 0 0 1px var(--accent)}
+#cvE,#cvH,#cvX,#cvXlive,#cvU,.mcell canvas{border-radius:12px}
+.opt,.order li,.tile,.slot,.mcell,.prog .pi,textarea.why,.impgrid input[type=text],input.ans{border-radius:12px}
+.order li .mv button{height:44px;border-radius:10px}
+.del{min-width:44px;min-height:44px}
+@media (max-width:600px){ .subtabs .seg button{font-size:13px;padding:4px 2px} .subtabs .seg{min-width:100%} }
+.score{background:var(--soft)}
+.subtabs .seg{background:var(--glas)}
+
+
 .vec{position:relative;display:inline-block;font-style:italic}
 .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.42em;font-size:.68em;line-height:1;text-align:center;font-style:normal}
 html.forcelight{
-  --bg:#f3f4f6; --panel:#ffffff; --ink:#16191d; --muted:#5d6670; --line:#dde1e6; --soft:#f6f7f9;
-  --accent:#1f4fd1; --accent-ink:#ffffff; --start:#15803d; --warn:#b45309; --grid:#eceef1; --axis:#8f98a3;
+  --bg:#eef1f8; --panel:#ffffff; --ink:#111111; --muted:#5f6675; --line:rgba(60,70,90,.16); --soft:rgba(255,255,255,.6); --flaeche:#f5f7fb;
+  --accent:#007aff; --accent-ink:#ffffff;
+  --glas:rgba(255,255,255,.55); --glas-fest:rgba(247,249,253,.88); --rand:rgba(255,255,255,.85);
+  --schatten:0 8px 32px rgba(31,38,135,.12); --glanz:rgba(255,255,255,.35); --deckend:#f8f9fd; --schleier:rgba(0,0,0,.18);
+  --start:#15803d; --end:#c81e1e; --warn:#b45309; --lauf:#34c759;
+  --grid:#d6dbe6; --axis:#8f98a3; --track:rgba(60,70,90,.18);
+  --v1:#1f6fd6; --v2:#d9590b; --dv:#c026d3; --rad:#4b5563; --ds:#15803d; --force:#c81e1e; --body:#1f6fd6; --disk:#e3e7f0; --disk2:#cfd5e2; --phone:#1f2937; --screen:#93c5fd; --ok-bg:#e3f6ea; --bad-bg:#fdecec; --hint-bg:#fff5e0;
 }
 #printout{display:none}
 @media print{
@@ -324,17 +428,26 @@ html.forcelight{
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="back" href="../../index.html">← Alle Animationen</a>
-  <div class="titles">
-    <h1>Die Zentripetalkraft</h1>
-    <span class="sub">Herleitung · Experiment · Auswertung · Übungen · Jahrgangsstufe 11</span>
-  </div>
-  <div class="hbtns">
-    <button class="btn small" id="shareBtn" title="Link zu genau dieser Ansicht teilen">🔗 Link teilen</button>
-    <button class="btn small" id="pdfBtn" title="Messwerte, Diagramme und Ergebnisse als PDF sichern">📄 Ergebnisse als PDF</button>
-    <button class="btn small" id="fsBtn" title="Vollbild">⛶ Vollbild</button>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+  <symbol id="i-voll" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a.6.6 0 0 0 .9.5l10.5-6.5a.6.6 0 0 0 0-1L8.9 5a.6.6 0 0 0-.9.500z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></symbol>
+  <symbol id="i-neu" viewBox="0 0 24 24"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1-1 4"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-schere" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8.2 8L20 16.500M8.2 16L20 7.5"/></symbol>
+  <symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.5 3.500L8.5 19z"/></symbol>
+  <symbol id="i-schloss" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-tipp" viewBox="0 0 24 24"><path d="M9 17.500h6M10 21h4M8.5 14.500a6 6 0 1 1 7 0c-.6.5-.5 1.5-.5 3H9c0-1.5.1-2.5-.5-3z"/></symbol>
+</svg>
+<div class="tapete" aria-hidden="true"></div>
+<header class="kopf">
+  <a class="back" href="../../index.html">‹ Animationen</a>
+  <h1>Die Zentripetalkraft</h1>
+  <span class="sub">Herleitung · Experiment · Auswertung · Übungen · Jahrgangsstufe 11</span>
+  <button class="btn" id="pdfBtn" title="Messwerte, Diagramme und Ergebnisse als PDF sichern"><svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg>PDF</button>
+  <button class="rund" id="shareBtn" title="Link zu genau dieser Einstellung teilen" aria-label="Link teilen"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></button>
+  <button class="rund" id="fsBtn" title="Vollbild" aria-label="Vollbild"><svg class="ic" aria-hidden="true"><use href="#i-voll"/></svg></button>
 </header>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Abschnitte">
@@ -357,8 +470,8 @@ html.forcelight{
         <label class="check"><input type="checkbox" id="eShowV" checked> <span>Geschwindigkeitspfeil <i>v</i> zeigen</span></label>
         <label class="check"><input type="checkbox" id="eShowTrail"> <span>Spur des Körpers zeigen</span></label>
         <div class="btnrow">
-          <button class="btn" id="eCut">✂ Faden durchtrennen</button>
-          <button class="btn" id="eReset">↺ Neu</button>
+          <button class="btn" id="eCut"><svg class="ic" aria-hidden="true"><use href="#i-schere"/></svg>Faden durchtrennen</button>
+          <button class="btn" id="eReset"><svg class="ic" aria-hidden="true"><use href="#i-neu"/></svg>Neu</button>
         </div>
         <label class="check" style="margin-top:8px"><input type="checkbox" class="optPredict"> <span><b>Vorhersage-Modus:</b> <i>T</i>, <i>f</i> und <i>v</i> zuerst selbst berechnen</span></label>
       </div>
@@ -376,9 +489,9 @@ html.forcelight{
         </div>
         <canvas id="cvE" aria-label="Draufsicht auf die Kreisbewegung"></canvas>
         <div class="btnrow" style="margin-top:8px">
-          <button class="btn primary" id="ePlay" style="min-width:112px">❚❚ Pause</button>
+          <button class="abspielen" id="ePlay" title="Pause" aria-label="Pause"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
           <label class="small muted">Tempo
-            <select id="eSpeed" style="width:auto;min-height:40px;padding:5px 8px">
+            <select id="eSpeed" style="width:auto">
               <option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option>
             </select>
           </label>
@@ -453,9 +566,9 @@ html.forcelight{
         <h2>Echte Messung auswerten</h2>
         <p class="small muted" style="margin-top:0">Ihr habt selbst gemessen? Übernehmt eure Daten in die aktuelle Messreihe – sie werden genauso ausgewertet wie die simulierten.</p>
         <div class="btnrow" style="margin-top:4px">
-          <label class="btn small" for="xFile" style="flex:1">📄 phyphox-Datei laden</label>
+          <label class="btn small" for="xFile" style="flex:1"><svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg>phyphox-Datei laden</label>
           <input type="file" id="xFile" accept=".csv,.txt,.tsv,.zip,text/csv,application/zip" hidden>
-          <button class="btn small" id="xHandBtn" style="flex:1">✎ Von Hand eintragen</button>
+          <button class="btn small" id="xHandBtn" style="flex:1"><svg class="ic" aria-hidden="true"><use href="#i-stift"/></svg>Von Hand eintragen</button>
         </div>
         <p class="small muted" style="margin:6px 0 0">phyphox: Experiment exportieren als <b>CSV</b> (beliebiges Trennzeichen) oder die ZIP-Datei direkt laden.</p>
       </div>
@@ -982,7 +1095,8 @@ function renderE(){
     (hide ? `<div class="stat" style="display:flex;align-items:center;justify-content:center"><button class="btn primary small" id="eReveal">Werte aufdecken</button></div>` : "");
   const rv = $("#eReveal"); if(rv) rv.addEventListener("click", () => { S.revealed.e = true; renderE(); });
   $("#cvE").setAttribute("aria-label", `Draufsicht: Ein Körper der Masse ${fmt(m,2)} kg läuft mit ω = ${fmt(w,2)} pro Sekunde auf einem Kreis mit r = ${fmt(r,2)} m.${S.e.cut ? " Der Faden ist durchtrennt, der Körper fliegt tangential geradeaus weiter." : ""}`);
-  $("#ePlay").textContent = S.e.playing ? "❚❚ Pause" : "▶ Weiter";
+  $("#ePlay").title = S.e.playing ? "Pause" : "Weiter"; $("#ePlay").setAttribute("aria-label", $("#ePlay").title);
+  $("#ePlay use").setAttribute("href", S.e.playing ? "#i-pause" : "#i-play");
   $("#eBadge").className = "badge " + (S.e.cut ? "wait" : "run");
   $("#eBadgeText").textContent = S.e.cut ? "Faden durchtrennt – Körper bewegt sich geradlinig weiter" : "Gleichförmige Kreisbewegung";
   $("#eCut").disabled = S.e.cut;
@@ -1006,7 +1120,7 @@ function drawE(){
   const kv = Rmax*0.28;                 // px pro m/s
   const X = x => cx + x*k, Y = y => cy - y*k;
   // Untergrund
-  ctx.fillStyle = css("--soft"); ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = css("--flaeche"); ctx.fillRect(0,0,W,H);
   ctx.strokeStyle = css("--grid"); ctx.lineWidth = 1;
   for(let g = -1.2; g <= 1.2001; g += 0.2){ ctx.beginPath(); ctx.moveTo(X(g),0); ctx.lineTo(X(g),H); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,Y(g)); ctx.lineTo(W,Y(g)); ctx.stroke(); }
   // Kreisbahn
@@ -1163,7 +1277,7 @@ function renderH(){
   HSTEPS.forEach((st, i) => {
     const n = i+1, locked = n > S.h.unlocked, done = n < S.h.unlocked, open = n === S.h.open;
     h += `<div class="hstep ${locked?"locked":""} ${done?"done":""} ${open?"open cur":""}" data-n="${n}">
-      <button class="hh" ${locked?"disabled":""} aria-expanded="${open}"><span class="nr">${done?"✓":n}</span><span>${st.title}</span>${locked?'<span class="muted small" style="margin-left:auto">🔒</span>':""}</button>`;
+      <button class="hh" ${locked?"disabled":""} aria-expanded="${open}"><span class="nr">${done?"✓":n}</span><span>${st.title}</span>${locked?'<span class="muted small" style="margin-left:auto"><svg class="ic klein" aria-hidden="true"><use href="#i-schloss"/></svg></span>':""}</button>`;
     if(open && !locked){
       h += `<div class="hb">${st.body()}`;
       const ans = S.h.ans[n];
@@ -1285,7 +1399,7 @@ function drawH(){
   const P = prep($("#cvH")); if(!P) return;
   const {ctx, W, H} = P;
   const m = hMode();
-  ctx.fillStyle = css("--soft"); ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = css("--flaeche"); ctx.fillRect(0,0,W,H);
   const cRad = css("--rad"), c1 = css("--v1"), c2 = css("--v2"), cdv = css("--dv"), cds = css("--ds"), cF = css("--force"), cInk = css("--ink");
 
   if(m === 1 || m === 5){
@@ -1494,7 +1608,7 @@ function steady(){ return Math.abs(S.x.motor - S.x.w) / S.x.w < 0.02; }
 function measureX(){
   const s = S.x.series, rows = S.x.rows[s];
   if(rows.length >= 12) return;
-  if(!steady()){ toast("⏳ Warte, bis die Drehzahl konstant ist – sonst misst du eine Zwischenstufe."); return; }
+  if(!steady()){ toast("Warte, bis die Drehzahl konstant ist – sonst misst du eine Zwischenstufe."); return; }
   if(s === 1 && rows.length && Math.abs(S.x.r - rows[0].r) > 1e-9){ S.x.r = rows[0].r; }
   if(s === 2 && rows.length && Math.abs(S.x.w - xFixed(2)) > 1e-9){ S.x.w = xFixed(2); }
   rows.push(makeRow(S.x.r, S.x.w, Math.random));
@@ -1525,7 +1639,7 @@ function renderXTable(){
   if(!rows.length) h += `<tr><td colspan="8" class="muted" style="text-align:left;white-space:normal">Noch keine Messwerte. Stelle ${s===1?"<i>ω</i>":"<i>r</i>"} ein, warte bis die Drehzahl konstant ist, und tippe auf „Messwert aufnehmen“.</td></tr>`;
   rows.forEach((row, i) => {
     const md = median(row.a), mn = mean(row.a);
-    const srcIcon = row.src === "phyphox" ? ' <span title="aus phyphox-Datei">📄</span>' : row.src === "hand" ? ' <span title="von Hand eingetragen">✎</span>' : "";
+    const srcIcon = row.src === "phyphox" ? ' <span title="aus phyphox-Datei"><svg class="ic klein" aria-hidden="true"><use href="#i-pdf"/></svg></span>' : row.src === "hand" ? ' <span title="von Hand eingetragen"><svg class="ic klein" aria-hidden="true"><use href="#i-stift"/></svg></span>' : "";
     h += `<tr><td>${i+1}${srcIcon}</td><td>${fmt(row.r,3)}</td><td>${fmt(row.w,2)}</td><td class="vals" style="text-align:left">${row.a.map(x => fmt(x,2)).join(" · ")}</td><td><b>${fmt(md,2)}</b></td><td>${fmt(mn,2)}</td><td>${fmt(PHONE_M*md,3)}</td><td><button class="del" data-del="${i}" aria-label="Messung ${i+1} löschen">✕</button></td></tr>`;
   });
   $("#xTable").innerHTML = h + "</tbody>";
@@ -1550,7 +1664,7 @@ function stepX(dt){
 function drawX(){
   const P = prep($("#cvX")); if(!P) return;
   const {ctx, W, H} = P;
-  ctx.fillStyle = css("--soft"); ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = css("--flaeche"); ctx.fillRect(0,0,W,H);
   const showSens = S.x.sensorView && W > 420;
   const cx = showSens ? Math.min(W*0.4, W - 200 - (H/2)) : W/2, cy = H/2;
   const Rd = Math.min(H/2 - 14, cx - 14), k = Rd/DISK_R;
@@ -2649,9 +2763,9 @@ function renderCalc(){
       h += `<div class="card task" data-calc="${c.id}"><div class="tt"><b>Aufgabe ${c.id.toUpperCase()}</b><span><button class="btn small" data-cnew title="Gleiche Aufgabe mit anderen Zahlen">↻ Neue Zahlen</button> <span class="lvl ${lv}">${LVLNAME[lv]}</span></span></div>
         <p style="margin:4px 0">${it.t}</p>
         <div class="ansrow"><span class="eq" style="margin:0">${c.sym} =</span><input class="ans" type="text" inputmode="decimal" autocomplete="off" value="${st.v != null ? String(st.v).replace(/"/g,"") : ""}" aria-label="Ergebnis"> <span>${c.unit}</span>
-          <button class="btn primary small" data-ccheck>Prüfen</button><button class="btn small" data-chint ${open ? "" : "disabled title=\"erst nach dem ersten Prüfen\""}>💡 Tipp</button></div>
+          <button class="btn primary small" data-ccheck>Prüfen</button><button class="btn small" data-chint ${open ? "" : "disabled title=\"erst nach dem ersten Prüfen\""}><svg class="ic" aria-hidden="true"><use href="#i-tipp"/></svg>Tipp</button></div>
         <div data-cfb>${st.ok ? `<div class="fb ok"><b>Richtig!</b></div>` : st.wrong ? `<div class="fb bad"><b>Noch nicht richtig.</b> Prüfe Einheiten (z. B. cm → m) und Rechenweg.</div>` : ""}${st.hint && open ? `<div class="fb hint">${it.hint}</div>` : ""}</div>
-        ${open ? `<details class="sol" ${st.sol?"open":""}><summary>Lösungsweg anzeigen</summary><div class="solbody">${it.sol}</div></details>` : `<p class="small muted" style="margin:8px 0 0">🔒 Lösungsweg nach dem ersten Prüfen.</p>`}</div>`;
+        ${open ? `<details class="sol" ${st.sol?"open":""}><summary>Lösungsweg anzeigen</summary><div class="solbody">${it.sol}</div></details>` : `<p class="small muted" style="margin:8px 0 0"><svg class="ic klein" aria-hidden="true"><use href="#i-schloss"/></svg> Lösungsweg nach dem ersten Prüfen.</p>`}</div>`;
     });
   }
   $("#qCalc").innerHTML = h;
@@ -2840,7 +2954,7 @@ document.addEventListener("keydown", e => {
     if(inFS()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
     else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
   });
-  const upd = () => { btn.textContent = inFS() ? "✕ Vollbild beenden" : "⛶ Vollbild"; setTimeout(redrawCurrent, 120); };
+  const upd = () => { const an = !!inFS(); btn.setAttribute("aria-pressed", String(an)); btn.title = an ? "Vollbild beenden" : "Vollbild"; btn.setAttribute("aria-label", btn.title); setTimeout(redrawCurrent, 120); };
   document.addEventListener("fullscreenchange", upd); document.addEventListener("webkitfullscreenchange", upd);
 })();
 let rT; new ResizeObserver(() => { cancelAnimationFrame(rT); rT = requestAnimationFrame(redrawCurrent); }).observe(document.body);

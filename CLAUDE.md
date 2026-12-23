@@ -6,7 +6,7 @@ Die Seite läuft über GitHub Pages aus dem Branch `main` (Wurzelverzeichnis). J
 ## Eine neue Animation hinzufügen
 1. Ordner `animationen/<id>/` anlegen (`id` klein, ohne Umlaute, Bindestriche statt Leerzeichen).
 2. `animationen/<id>/index.html`: eine eigenständige Datei mit Inline-CSS und -JS, keine CDNs, keine Webfonts
-   (Schulnetze blockieren oft externe Quellen). Oben ein Link `← Alle Animationen` auf `../../index.html`.
+   (Schulnetze blockieren oft externe Quellen). Oben ein Link `‹ Animationen` auf `../../index.html`.
 3. Gleiche Gestaltung wie `animationen/ueberholvorgang/index.html` übernehmen: CSS-Variablen in `:root`,
    Dunkelmodus per `prefers-color-scheme`, Einstellungen links / Ansicht rechts, unter 900 px einspaltig.
    **Die meisten Schüler nutzen iPads, überwiegend im Querformat.** Pflicht: Regler mit −/+-Tasten (≥ 44 px),
@@ -31,8 +31,14 @@ Allgemeine Werkzeuge (z. B. `animationen/stroboskop/`, Videoanalyse) bekommen in
 und erscheinen auf der Übersichtsseite in einem eigenen Bereich über den Animationen (nicht nach Jahrgangsstufe gefiltert).
 Testvideo für die Stroboskop-Analyse: per Python/OpenCV einen Wurf mit bekannten Werten erzeugen und als VP9-WebM kodieren
 (Playwright-Chromium spielt kein H.264), dann g ≈ 9,81 m/s² und v_x prüfen.
-Die Stroboskop-Analyse nutzt den Glas-Stil der Sammlung `betzkilian-dot/physik-simulationen` (Vorlage: `sim/ueberholvorgang.html`):
-Farbverlauf `.tapete`, durchscheinende Karten, Akzent #007aff, runde Symbolknöpfe (SVG statt Emoji), iOS-Schalter, alle Ziele ≥ 44 px.
+
+## Gestaltung: Glas-Stil (seit 23.12.2026, alle Seiten)
+Vorlage ist die Sammlung `betzkilian-dot/physik-simulationen` (`index.html` und `sim/ueberholvorgang.html`):
+- Fester Farbverlauf `.tapete`, durchscheinende Karten (Radius 22 px), Akzent #007aff / #0a84ff, Hell/Dunkel nur per `prefers-color-scheme`.
+- Kopfleiste `.kopf`: Zurück-Link, Titel, runde Symbolknöpfe `.rund` (Link teilen, Vollbild); runder Abspielknopf `.abspielen`.
+- Symbole als SVG-Sprite (`<use href="#i-…">`) statt Emoji; Häkchen als iOS-Schalter (`.check`); alle Ziele ≥ 44 px.
+- `backdrop-filter` nur bei Karten, hinter denen Inhalt vorbeiscrollt. Für flächige Canvas-Hintergründe deckende Farben
+  (`--panel`, `--flaeche`) verwenden, nicht die durchscheinenden (`--soft`).
 
 ## Fachliche Konventionen
 - Deutsche Fachbegriffe des LehrplanPLUS: „Zeit-Ort-Diagramm“, „Zeit-Geschwindigkeit-Diagramm“, „Bewegungsfunktion“.

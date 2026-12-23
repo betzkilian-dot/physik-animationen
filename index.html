@@ -8,82 +8,121 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Physik">
-<meta name="theme-color" content="#f3f4f6">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
-  --bg:#f3f4f6; --panel:#ffffff; --ink:#16191d; --muted:#5d6670; --line:#dde1e6; --soft:#f6f7f9;
-  --accent:#1f4fd1; --accent-ink:#ffffff; --tag:#e8eefc; --tag-ink:#1f3f9e;
-  color-scheme: light;
+  --bg:#eef1f8; --panel:#ffffff; --ink:#111111; --muted:#5f6675; --line:rgba(60,70,90,.16); --soft:rgba(255,255,255,.6); --flaeche:#f5f7fb;
+  --accent:#007aff; --accent-ink:#ffffff;
+  --glas:rgba(255,255,255,.55); --glas-fest:rgba(247,249,253,.88); --rand:rgba(255,255,255,.85);
+  --schatten:0 8px 32px rgba(31,38,135,.12); --glanz:rgba(255,255,255,.35); --deckend:#f8f9fd; --schleier:rgba(0,0,0,.18);
+  --start:#15803d; --end:#c81e1e; --warn:#b45309; --lauf:#34c759;
+  --grid:#d6dbe6; --axis:#8f98a3; --track:rgba(60,70,90,.18);
+  --tag:rgba(120,120,128,.16); --tag-ink:#4b5160;
+  --tapete:radial-gradient(circle at 15% 20%,#ffd6e7 0,transparent 40%),radial-gradient(circle at 85% 10%,#c7dcff 0,transparent 45%),radial-gradient(circle at 70% 85%,#d4f5e9 0,transparent 45%),radial-gradient(circle at 30% 90%,#e7dcff 0,transparent 40%);
+  color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#121417; --panel:#1b1e23; --ink:#e7eaee; --muted:#9aa3ad; --line:#2c3138; --soft:#22262c;
-         --accent:#7ea2ff; --accent-ink:#0d1220; --tag:#232c42; --tag-ink:#b8c9ff; color-scheme: dark; }
+  :root{
+    --bg:#0b0d14; --panel:#262938; --ink:#f5f5f7; --muted:#a1a1aa; --line:rgba(255,255,255,.14); --soft:rgba(255,255,255,.10); --flaeche:#171a25;
+    --accent:#0a84ff; --accent-ink:#ffffff;
+    --glas:rgba(30,30,40,.45); --glas-fest:rgba(22,24,36,.88); --rand:rgba(255,255,255,.14);
+    --schatten:0 8px 32px rgba(0,0,0,.45); --glanz:rgba(255,255,255,.12); --deckend:#1a1c28; --schleier:rgba(0,0,0,.4);
+    --start:#34c46b; --end:#f05a5a; --warn:#f0a43a; --lauf:#30d158;
+    --grid:rgba(255,255,255,.12); --axis:#737c88; --track:rgba(255,255,255,.18);
+    --tag:rgba(255,255,255,.14); --tag-ink:#c9cad3;
+    --tapete:radial-gradient(circle at 15% 20%,#5b2a86 0,transparent 42%),radial-gradient(circle at 85% 15%,#0f4c81 0,transparent 45%),radial-gradient(circle at 70% 90%,#0b5d4b 0,transparent 45%),radial-gradient(circle at 30% 85%,#3a1f5d 0,transparent 40%);
+  }
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
-a,button,input{touch-action:manipulation}
-.tip{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 18px;font-size:14.5px}
+body{margin:0;color:var(--ink);font-size:15px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+a,button,input{font:inherit;touch-action:manipulation}
+/* ================= Glas-Stil der Sammlung „physik-simulationen“ ================= */
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.tapete{position:fixed;inset:0;z-index:-1;background:var(--tapete);pointer-events:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px}
+.ic.klein{width:15px;height:15px;vertical-align:-2px}
+.ic.voll{fill:currentColor;stroke:none}
+
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
+.leiste{position:sticky;top:12px;min-height:calc(100vh - 24px);min-height:calc(100dvh - 24px);display:flex;flex-direction:column;border-radius:24px;padding:16px 12px}
+.leiste,.card,.tip{background:var(--glas);border:1px solid var(--rand);box-shadow:var(--schatten),inset 0 1px 0 var(--glanz)}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 8px 12px;font-size:18px;font-weight:700}
+.logo img{width:32px;height:32px;border-radius:9px}
+.suche{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border-radius:14px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.suche:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.suche input{flex:1;min-width:0;width:100%;border:0;background:none;font-size:16px;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.ueberschrift{font-size:12px;font-weight:600;color:var(--muted);margin:18px 10px 6px}
+.chips{display:flex;flex-direction:column;gap:2px}
+.chip{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-radius:14px;background:transparent;color:var(--ink);text-align:left;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+main{min-width:0;padding-top:12px}
+h1{font-size:32px;letter-spacing:-.02em;line-height:1.15;margin:0 4px 16px}
+.sec{font-size:17px;font-weight:600;margin:0 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px;align-items:stretch}
+.card{display:flex;align-items:center;gap:14px;border-radius:24px;padding:12px;text-decoration:none;color:inherit;transition:transform .14s ease-out}
+.card:active{transform:scale(.98)}
+.thumb{flex:none;width:170px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--soft)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.body{flex:1;min-width:0}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:var(--muted)}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--tag);color:var(--tag-ink)}
+.card h3{font-size:17px;font-weight:600;line-height:1.25;margin:4px 0;hyphens:auto}
+.card p{margin:0;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.pfeil{flex:none;width:10px;height:10px;margin:0 8px 0 0;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg)}
+.tip{display:flex;gap:12px;align-items:center;border-radius:18px;padding:8px 8px 8px 16px;margin:0 0 16px;font-size:14px}
 .tip span{flex:1}
-.tip button{font:inherit;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
-.tag.lvl{background:transparent;border:1px solid var(--line);color:var(--muted)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-header{padding:40px 0 18px}
-h1{font-size:34px;letter-spacing:-.02em;margin:0 0 6px}
-header p{margin:0;color:var(--muted);max-width:62ch}
-.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0 22px}
-.tools input{flex:1;min-width:220px;font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;min-height:44px;border-radius:999px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:40px}
-.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s, box-shadow .15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.thumb{aspect-ratio:16/9;background:var(--soft);border-bottom:1px solid var(--line);overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
-.thumb img.sb{object-fit:contain;object-position:center}
-.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.meta{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:12.5px;background:var(--tag);color:var(--tag-ink);padding:2px 9px;border-radius:999px;font-weight:600}
-.card h2{font-size:19px;margin:0}
-.card p{margin:0;color:var(--muted);font-size:14.5px}
-.lb{font-size:13px;color:var(--muted)}
-.open{margin-top:auto;font-weight:600;color:var(--accent);font-size:14.5px}
-.empty{color:var(--muted);padding:30px 0}
-.sec{font-size:20px;margin:6px 0 12px;letter-spacing:-.01em}
-.sec small{font-size:14px;font-weight:400;color:var(--muted);margin-left:8px}
-.tag.tool{background:var(--accent);color:var(--accent-ink)}
-footer{color:var(--muted);font-size:13px;padding:10px 0 40px}
+.tip button{border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.empty{color:var(--muted);padding:20px 4px}
+footer{color:var(--muted);font-size:13px;margin:0 4px}
+@media (max-width:1100px){ .thumb{width:140px} }
+@media (max-width:1020px){ .grid{grid-template-columns:minmax(0,1fr)} .thumb{width:190px} }
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr);gap:12px}
+  .leiste{position:static;min-height:0}
+  .ueberschrift{display:none}
+  .chips{flex-direction:row;flex-wrap:wrap;margin-top:10px}
+  .chip{border:1px solid var(--line);background:var(--soft);border-radius:999px}
+  .chips{gap:6px}
+  h1{font-size:28px}
+}
+@media (max-width:560px){ .card{align-items:flex-start} .thumb{width:112px;border-radius:12px} .pfeil{display:none} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Physik-Animationen</h1>
-    <p>Interaktive Simulationen für den Physikunterricht. Werte einstellen, beobachten, Diagramme deuten – direkt im Browser, auch auf Tablet und Handy.</p>
-  </header>
-  <div class="tip" id="tip" hidden>
-    <span>📲 <b>Tipp fürs iPad:</b> In Safari auf <b>Teilen</b> (□↑) und dann <b>„Zum Home-Bildschirm“</b> tippen – die Animationen starten dann wie eine App im Vollbild.</span>
-    <button id="tipClose" aria-label="Hinweis schließen">×</button>
-  </div>
-  <div class="tools">
-    <input id="q" type="search" placeholder="Suchen, z. B. „Diagramm“, „Überholen“ oder „Video“" aria-label="Animationen und Werkzeuge durchsuchen">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-suche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+</svg>
+<div class="tapete" aria-hidden="true"></div>
+<div class="app">
+  <nav class="leiste" aria-label="Auswahl">
+    <div class="logo"><img src="icons/icon-192.png" alt=""> Physik</div>
+    <label class="suche"><svg class="ic" aria-hidden="true"><use href="#i-suche"/></svg><input id="q" type="search" placeholder="Suchen" aria-label="Animationen und Werkzeuge durchsuchen"></label>
+    <div class="ueberschrift">Jahrgangsstufe</div>
     <div class="chips" id="chips" role="group" aria-label="Jahrgangsstufe"></div>
-  </div>
-  <section id="toolSec" hidden>
-    <h2 class="sec">Werkzeuge <small>für eigene Messungen, in allen Jahrgangsstufen</small></h2>
-    <div class="grid" id="tools"></div>
-  </section>
-  <h2 class="sec" id="animHead" hidden>Animationen</h2>
-  <main class="grid" id="grid"></main>
-  <footer id="foot"></footer>
+  </nav>
+  <main>
+    <h1>Animationen</h1>
+    <div class="tip" id="tip" hidden>
+      <span><b>Tipp fürs iPad:</b> In Safari auf <b>Teilen</b> und dann <b>„Zum Home-Bildschirm“</b> tippen – die Animationen starten dann wie eine App im Vollbild.</span>
+      <button id="tipClose" aria-label="Hinweis schließen">×</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <section id="toolSec" hidden>
+      <h2 class="sec">Werkzeuge</h2>
+      <div class="grid" id="tools"></div>
+    </section>
+    <footer id="foot"></footer>
+  </main>
 </div>
 <script src="animationen.js"></script>
 <script>
@@ -101,20 +140,18 @@ function drawChips(){
 const match = (a, q) => !q || [a.titel,a.beschreibung,a.themenbereich,a.lernbereich,...(a.stichworte||[])].join(" ").toLowerCase().includes(q);
 const card = (a, tool) => `
     <a class="card" href="${esc(a.pfad)}">
-      <div class="thumb">${a.schaubild ? `<img class="sb" src="${esc(a.schaubild)}" alt="" loading="lazy">` : a.vorschau ? `<img src="${esc(a.vorschau)}" alt="" loading="lazy">` : ""}</div>
+      <div class="thumb">${a.schaubild || a.vorschau ? `<img src="${esc(a.schaubild || a.vorschau)}" alt="" loading="lazy">` : ""}</div>
       <div class="body">
-        <div class="meta">${tool ? `<span class="tag tool">Werkzeug</span>` : ""}<span class="tag">Jgst. ${esc(a.jahrgangsstufe)}</span><span class="tag">${esc(a.themenbereich)}</span>${a.niveau && !tool ? `<span class="tag lvl">${esc(a.niveau)}</span>` : ""}</div>
-        <h2>${esc(a.titel)}</h2>
+        <div class="meta"><span>Jgst. ${esc(a.jahrgangsstufe)} · ${esc(a.themenbereich)}</span>${tool || a.niveau ? `<span class="tag">${esc(tool ? "Werkzeug" : a.niveau)}</span>` : ""}</div>
+        <h3>${esc(a.titel)}</h3>
         <p>${esc(a.beschreibung)}</p>
-        ${a.lernbereich ? `<div class="lb">${esc(a.lernbereich)}</div>` : ""}
-        <span class="open">${tool ? "Werkzeug öffnen →" : "Animation öffnen →"}</span>
       </div>
+      <span class="pfeil" aria-hidden="true"></span>
     </a>`;
 function draw(){
   const q = document.getElementById("q").value.trim().toLowerCase();
   const th = tools.filter(a => match(a, q));
   document.getElementById("toolSec").hidden = !th.length;
-  document.getElementById("animHead").hidden = !th.length;
   document.getElementById("tools").innerHTML = th.map(a => card(a, true)).join("");
   const hits = list.filter(a => (jg==="alle" || a.jahrgangsstufe===jg) && match(a, q));
   document.getElementById("grid").innerHTML = hits.map(a => card(a, false)).join("") || `<div class="empty">Keine passende Animation gefunden.</div>`;

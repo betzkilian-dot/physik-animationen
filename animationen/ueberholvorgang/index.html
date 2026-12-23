@@ -9,31 +9,34 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Überholen">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f3f4f6">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../../icons/icon-180.png">
 <link rel="icon" type="image/png" href="../../icons/icon-192.png">
 <link rel="manifest" href="../../manifest.webmanifest">
 <style>
 :root{
-  --bg:#f3f4f6; --panel:#ffffff; --ink:#16191d; --muted:#5d6670; --line:#dde1e6; --soft:#f6f7f9;
-  --accent:#1f4fd1; --accent-ink:#ffffff;
-  --car-a:#2563eb; --car-b:#d9590b; --car-c:#7c3aed;
-  --start:#15803d; --end:#c81e1e; --warn:#b45309;
-  --grid:#eceef1; --axis:#8f98a3;
-  --road:#575b61; --grass:#a6c793; --grass2:#9abd86; --lane:#f8f8f8;
-  --track:#d5dae0;
-  color-scheme: light;
+  --bg:#eef1f8; --panel:#ffffff; --ink:#111111; --muted:#5f6675; --line:rgba(60,70,90,.16); --soft:rgba(255,255,255,.6); --flaeche:#f5f7fb;
+  --accent:#007aff; --accent-ink:#ffffff;
+  --glas:rgba(255,255,255,.55); --glas-fest:rgba(247,249,253,.88); --rand:rgba(255,255,255,.85);
+  --schatten:0 8px 32px rgba(31,38,135,.12); --glanz:rgba(255,255,255,.35); --deckend:#f8f9fd; --schleier:rgba(0,0,0,.18);
+  --start:#15803d; --end:#c81e1e; --warn:#b45309; --lauf:#34c759;
+  --grid:#d6dbe6; --axis:#8f98a3; --track:rgba(60,70,90,.18);
+  --car-a:#1f6fd6; --car-b:#e0661a; --car-c:#8b5cf6; --road:#5b6270; --grass:#a9c79a; --grass2:#9fbf8f; --lane:#f8f8f8;
+  --tapete:radial-gradient(circle at 15% 20%,#ffd6e7 0,transparent 40%),radial-gradient(circle at 85% 10%,#c7dcff 0,transparent 45%),radial-gradient(circle at 70% 85%,#d4f5e9 0,transparent 45%),radial-gradient(circle at 30% 90%,#e7dcff 0,transparent 40%);
+  color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#121417; --panel:#1b1e23; --ink:#e7eaee; --muted:#9aa3ad; --line:#2c3138; --soft:#22262c;
-    --accent:#7ea2ff; --accent-ink:#0d1220;
-    --car-a:#5b8cff; --car-b:#ff8a3d; --car-c:#a78bfa;
-    --start:#34c46b; --end:#f05a5a; --warn:#f0a43a;
-    --grid:#262a30; --axis:#66707b;
-    --road:#3b3f45; --grass:#3d5634; --grass2:#38502f; --lane:#d9d9d9;
-    --track:#3a4048;
-    color-scheme: dark;
+    --bg:#0b0d14; --panel:#262938; --ink:#f5f5f7; --muted:#a1a1aa; --line:rgba(255,255,255,.14); --soft:rgba(255,255,255,.10); --flaeche:#171a25;
+    --accent:#0a84ff; --accent-ink:#ffffff;
+    --glas:rgba(30,30,40,.45); --glas-fest:rgba(22,24,36,.88); --rand:rgba(255,255,255,.14);
+    --schatten:0 8px 32px rgba(0,0,0,.45); --glanz:rgba(255,255,255,.12); --deckend:#1a1c28; --schleier:rgba(0,0,0,.4);
+    --start:#34c46b; --end:#f05a5a; --warn:#f0a43a; --lauf:#30d158;
+    --grid:rgba(255,255,255,.12); --axis:#737c88; --track:rgba(255,255,255,.18);
+    --car-a:#4da3ff; --car-b:#ff8a3d; --car-c:#a78bfa; --road:#3a3f4b; --grass:#2f4a35; --grass2:#2a4330; --lane:#d9d9d9;
+    --tapete:radial-gradient(circle at 15% 20%,#5b2a86 0,transparent 42%),radial-gradient(circle at 85% 15%,#0f4c81 0,transparent 45%),radial-gradient(circle at 70% 90%,#0b5d4b 0,transparent 45%),radial-gradient(circle at 30% 85%,#3a1f5d 0,transparent 40%);
   }
 }
 *{box-sizing:border-box}
@@ -47,12 +50,8 @@ a{color:var(--accent)}
 button,select,input,label,a{touch-action:manipulation}
 canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
-header.top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:12px 20px 4px;max-width:1500px;margin:0 auto}
-header.top a.back{font-size:15px;text-decoration:none;padding:8px 0}
-header.top .titles{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;flex:1;min-width:0}
 h1{font-size:22px;margin:0;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:14px}
-.hbtns{display:flex;gap:8px}
 
 .layout{display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-areas:"settings view" "settings charts";gap:14px 16px;padding:8px 20px 30px;max-width:1500px;margin:0 auto;align-items:start}
 #settings{grid-area:settings;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:12px}
@@ -62,7 +61,7 @@ h1{font-size:22px;margin:0;letter-spacing:-.01em}
   #view{position:sticky;top:0;padding-top:8px;margin-top:-8px;background:var(--bg);z-index:5}
   #view .card{box-shadow:0 6px 18px rgba(0,0,0,.08)}
 }
-@media (max-width:1100px){ .layout{grid-template-columns:300px minmax(0,1fr);padding:6px 12px 24px;gap:12px} header.top{padding:10px 12px 2px} }
+@media (max-width:1100px){ .layout{grid-template-columns:300px minmax(0,1fr);padding:6px 12px 24px;gap:12px}  }
 @media (max-width:899px){
   .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "settings" "charts"}
   #settings{position:static;max-height:none}
@@ -181,19 +180,118 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
   .charthint .mouse{display:none}
 }
 @media (pointer:fine){ .charthint .touch{display:none} }
+
+/* ================= Glas-Stil der Sammlung „physik-simulationen“ ================= */
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.tapete{position:fixed;inset:0;z-index:-1;background:var(--tapete);pointer-events:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px}
+.ic.klein{width:15px;height:15px;vertical-align:-2px}
+.ic.voll{fill:currentColor;stroke:none}
+
+.kopf,nav.tabs{background:var(--glas);border:1px solid var(--rand);box-shadow:var(--schatten),inset 0 1px 0 var(--glanz)}
+.kopf{border-radius:20px;display:flex;align-items:center;gap:8px 14px;min-height:60px;padding:6px 10px 6px 16px;margin-bottom:12px}
+.kopf h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.kopf .sub{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
+.rund{flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;background:var(--soft);border:1px solid var(--line);color:var(--accent)}
+.rund[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.abspielen{flex:none;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center}
+.abspielen .ic{width:22px;height:22px;fill:currentColor;stroke:none}
+
+.card{background:var(--glas);border:1px solid var(--rand);border-radius:22px;padding:12px 14px 14px;box-shadow:var(--schatten),inset 0 1px 0 var(--glanz)}
+.card h2{font-size:15px;font-weight:600}
+.seg{border-radius:12px;padding:3px;overflow:visible}
+.seg button{border-radius:9px;min-height:44px;min-width:0;padding:4px 6px;line-height:1.2}
+.seg button + button{border-left:0}
+select{min-height:44px;border-radius:12px;padding:0 10px;color:var(--ink)}
+option{color:#111;background:#fff}
+.num input{width:70px;min-height:44px;font-weight:600;font-variant-numeric:tabular-nums}
+.step{width:44px;height:44px;border-radius:12px;font:20px/1 inherit;font-size:20px}
+.num{flex:none}
+.num em{min-width:30px}
+.field .head label{min-width:0;hyphens:auto;overflow-wrap:break-word}
+.ctl{gap:6px}
+input[type=range]{height:44px}
+input[type=range]::-webkit-slider-runnable-track{height:5px}
+input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-10.5px;background:#fff;border:0}
+input[type=range]::-moz-range-track{height:5px}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;background:#fff;border:0}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--accent)}
+.check{flex-direction:row-reverse;justify-content:space-between;align-items:center;min-height:44px;margin:2px 0;font-size:14px}
+.check input{-webkit-appearance:none;appearance:none;position:relative;width:46px;height:28px;margin:0;border-radius:999px;background:rgba(120,120,128,.32);cursor:pointer;transition:background .15s}
+.check input::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.check input:checked{background:var(--lauf)}
+.check input:checked::after{transform:translateX(18px)}
+.btn{border-radius:12px;font-size:14px;font-weight:500;line-height:1.2}
+.btn.small{min-height:44px}
+.btn.primary{border-color:transparent;font-size:15px;font-weight:600;min-width:0}
+summary{min-height:44px!important;display:flex!important;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .18s}
+details[open] > summary::after{transform:translateY(4px) rotate(225deg)}
+.badge{background:none;border:0;padding:0;color:var(--muted)}
+.badge.run{color:var(--start)}
+.stat{border-radius:16px;border-color:var(--rand);padding:10px 14px}
+.stat .v{font-size:20px;font-weight:700}
+.note{border-radius:14px}
+.toast,.modal .card{background:var(--deckend);color:var(--ink);border:1px solid var(--rand);box-shadow:var(--schatten),0 2px 10px rgba(0,0,0,.12)}
+.toast{border-radius:14px;width:max-content}
+.toast input{font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.modal{background:var(--schleier)}
+.modal .card{max-width:480px;border-radius:28px;padding:20px 22px}
+.modal .card h2{font-size:20px;font-weight:700}
+.modal input[type=text]{border-radius:12px;background:var(--panel)}
+footer{max-width:none;padding:14px 6px 4px}
+@media (max-width:1000px){ .kopf .sub{visibility:hidden} }
+@media (max-width:600px){
+  .kopf{flex-wrap:wrap;padding:6px 8px 6px 12px;gap:4px 8px}
+  .kopf h1{order:-1;flex:1 0 100%;font-size:17px;padding-top:6px}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+
+#settings{top:12px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:22px;padding:14px;background:var(--glas);border:1px solid var(--rand);box-shadow:var(--schatten),inset 0 1px 0 var(--glanz)}
+#settings .card{background:var(--soft);border-radius:16px;padding:12px;box-shadow:none}
+#settings .card + .card{margin-top:10px}
+#settings .num input,#settings select,#settings .step,#settings .btn:not(.primary),#settings .seg{background:var(--soft)}
+@media (min-width:900px) and (min-height:600px){
+  #view{top:12px;padding-top:0;margin-top:0;background:none}
+  #view > .card{background:var(--glas-fest);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:var(--schatten),inset 0 1px 0 var(--glanz)}
+}
+@media (max-width:899px){ #settings{max-height:none} }
+
+.layout{grid-template-columns:320px minmax(0,1fr);gap:12px;padding:0;max-width:none}
+@media (max-width:1100px){ .layout{grid-template-columns:300px minmax(0,1fr)} }
+@media (max-width:899px){ .layout{grid-template-columns:minmax(0,1fr)} }
+#settings > .card{background:none;border:0;padding:0}
+.veh{background:var(--soft);border-width:0 0 0 3px;border-radius:16px;padding:10px 12px;margin-top:10px}
+#cBox .check{margin:0}
+#road{border-radius:12px}
+.player{gap:8px}
+.player select{min-height:44px}
+.player label{display:inline-flex;align-items:center;gap:6px}
+.time{font-weight:700}
+.stat.start,.stat.end{border-left-width:3px}
+@media (max-width:600px){ #tslider{order:5;flex:1 0 100%} .time{flex:1} }
+
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="back" href="../../index.html">← Alle Animationen</a>
-  <div class="titles">
-    <h1 id="title">Der Überholvorgang</h1>
-    <span class="sub" id="subtitle">Zeit-Ort- und Zeit-Geschwindigkeit-Diagramm · Jahrgangsstufe 10</span>
-  </div>
-  <div class="hbtns">
-    <button class="btn small" id="shareBtn" title="Link zu genau dieser Einstellung teilen">🔗 Link teilen</button>
-    <button class="btn small" id="fsBtn" title="Vollbild">⛶ Vollbild</button>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+  <symbol id="i-voll" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a.6.6 0 0 0 .9.5l10.5-6.5a.6.6 0 0 0 0-1L8.9 5a.6.6 0 0 0-.9.500z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></symbol>
+  <symbol id="i-neu" viewBox="0 0 24 24"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1-1 4"/></symbol>
+</svg>
+<div class="tapete" aria-hidden="true"></div>
+<header class="kopf">
+  <a class="back" href="../../index.html">‹ Animationen</a>
+  <h1 id="title">Der Überholvorgang</h1>
+  <span class="sub" id="subtitle">Zeit-Ort- und Zeit-Geschwindigkeit-Diagramm · Jahrgangsstufe 10</span>
+  <button class="rund" id="shareBtn" title="Link zu genau dieser Einstellung teilen" aria-label="Link teilen"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></button>
+  <button class="rund" id="fsBtn" title="Vollbild" aria-label="Vollbild"><svg class="ic" aria-hidden="true"><use href="#i-voll"/></svg></button>
 </header>
 
 <div class="layout">
@@ -251,8 +349,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
       </div>
       <canvas id="road" aria-label="Draufsicht auf die Straße mit den Fahrzeugen"></canvas>
       <div class="player">
-        <button class="btn primary" id="play">▶ Start</button>
-        <button class="btn" id="reset" title="Zurück auf t = 0">↺ Zurück</button>
+        <button class="abspielen" id="play" title="Start" aria-label="Start"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <button class="rund" id="reset" title="Zurück auf t = 0" aria-label="Zurück auf t = 0"><svg class="ic" aria-hidden="true"><use href="#i-neu"/></svg></button>
         <input type="range" id="tslider" min="0" max="1000" value="0" aria-label="Zeit">
         <span class="time" id="tlabel">t = 0,0 s</span>
         <label class="small muted">Tempo
@@ -1025,7 +1123,10 @@ function renderLive(){
   const ao = $('#speed option[value="auto"]'), al = "Auto (" + fmt(autoSpeed(),0) + "×)";
   if(ao.textContent !== al) ao.textContent = al;
   const ts = $("#tslider"); ts.value = Math.round(t/M.T*1000); setFill(ts);
-  $("#play").textContent = S.playing ? "❚❚ Pause" : (t >= M.T - 1e-6 ? "▶ Nochmal" : "▶ Start");
+  const pb = $("#play"), pl = S.playing ? "Pause" : (t >= M.T - 1e-6 ? "Nochmal" : "Start");
+  if(pb.title !== pl){ pb.title = pl; pb.setAttribute("aria-label", pl); }
+  const ps = S.playing ? "#i-pause" : "#i-play", pu = pb.querySelector("use");
+  if(pu.getAttribute("href") !== ps) pu.setAttribute("href", ps);
 }
 
 function render(){ drawRoad(); drawCharts(); renderLive(); }
@@ -1109,7 +1210,7 @@ $("#shareBtn").addEventListener("click", shareLink);
     if(inFS()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
     else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
   });
-  const upd = () => { btn.textContent = inFS() ? "✕ Vollbild beenden" : "⛶ Vollbild"; setTimeout(render, 120); };
+  const upd = () => { const an = !!inFS(); btn.setAttribute("aria-pressed", String(an)); btn.title = an ? "Vollbild beenden" : "Vollbild"; btn.setAttribute("aria-label", btn.title); setTimeout(render, 120); };
   document.addEventListener("fullscreenchange", upd); document.addEventListener("webkitfullscreenchange", upd);
 })();
 
