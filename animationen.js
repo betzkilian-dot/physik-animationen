@@ -2,7 +2,7 @@
   Liste aller Animationen. Für eine neue Animation genügt ein weiterer Eintrag hier
   plus ein Ordner unter animationen/<id>/ mit index.html, vorschau.png und schaubild.svg
   (schaubild = gezeichnetes Bild für die Karte auf der Übersichtsseite; fehlt es, wird vorschau.png gezeigt).
-  Neueste Einträge bitte oben einfügen. Werkzeuge (art: "werkzeug") erscheinen in einem eigenen Bereich über den Animationen.
+  Neueste Einträge bitte oben einfügen. Werkzeuge (art: "werkzeug") erscheinen in einem eigenen Bereich unter den Animationen.
 */
 window.ANIMATIONEN = [
   {

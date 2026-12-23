@@ -28,7 +28,7 @@ Die Seite läuft über GitHub Pages aus dem Branch `main` (Wurzelverzeichnis). J
 
 ## Werkzeuge
 Allgemeine Werkzeuge (z. B. `animationen/stroboskop/`, Videoanalyse) bekommen in `animationen.js` das Feld `art: "werkzeug"`
-und erscheinen auf der Übersichtsseite in einem eigenen Bereich über den Animationen (nicht nach Jahrgangsstufe gefiltert).
+und erscheinen auf der Übersichtsseite in einem eigenen Bereich unter den Animationen (nicht nach Jahrgangsstufe gefiltert).
 Testvideo für die Stroboskop-Analyse: per Python/OpenCV einen Wurf mit bekannten Werten erzeugen und als VP9-WebM kodieren
 (Playwright-Chromium spielt kein H.264), dann g ≈ 9,81 m/s² und v_x prüfen.
 
