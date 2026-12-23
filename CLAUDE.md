@@ -31,6 +31,8 @@ Allgemeine Werkzeuge (z. B. `animationen/stroboskop/`, Videoanalyse) bekommen in
 und erscheinen auf der Übersichtsseite in einem eigenen Bereich über den Animationen (nicht nach Jahrgangsstufe gefiltert).
 Testvideo für die Stroboskop-Analyse: per Python/OpenCV einen Wurf mit bekannten Werten erzeugen und als VP9-WebM kodieren
 (Playwright-Chromium spielt kein H.264), dann g ≈ 9,81 m/s² und v_x prüfen.
+Die Stroboskop-Analyse nutzt den Glas-Stil der Sammlung `betzkilian-dot/physik-simulationen` (Vorlage: `sim/ueberholvorgang.html`):
+Farbverlauf `.tapete`, durchscheinende Karten, Akzent #007aff, runde Symbolknöpfe (SVG statt Emoji), iOS-Schalter, alle Ziele ≥ 44 px.
 
 ## Fachliche Konventionen
 - Deutsche Fachbegriffe des LehrplanPLUS: „Zeit-Ort-Diagramm“, „Zeit-Geschwindigkeit-Diagramm“, „Bewegungsfunktion“.
